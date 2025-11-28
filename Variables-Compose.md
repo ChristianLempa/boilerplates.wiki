@@ -177,12 +177,11 @@ Configure email server for notifications and user management.
 |----------|------|---------|-------------|
 | `email_enabled` | `bool` | ✗ | Enable email server configuration |
 | `email_host` | `str` | _none_ | SMTP server hostname |
-| `email_port` | `int` | `587` | SMTP server port |
+| `email_port` | `int` | `25` | SMTP server port |
 | `email_username` | `str` | _none_ | SMTP username |
 | `email_password` | `str` | _none_ | SMTP password<br>**Sensitive** |
 | `email_from` | `email` | _none_ | From email address |
-| `email_use_tls` | `bool` | ✓ | Use TLS encryption |
-| `email_use_ssl` | `bool` | ✗ | Use SSL encryption |
+| `email_encryption` | `enum` | _none_ | Email encryption method to use<br>**Options:** `none`, `starttls`, `ssl` |
 
 ---
 
