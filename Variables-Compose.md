@@ -61,8 +61,8 @@ Expose service ports to the host.
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
-| `ports_http` | `int` | `8080` | HTTP port on host<br>**Needs:** `traefik_enabled=false` |
-| `ports_https` | `int` | `8443` | HTTPS port on host<br>**Needs:** `traefik_enabled=false` |
+| `ports_http` | `int` | `8080` | HTTP port on host<br>**Needs:** `['traefik_enabled=false']` |
+| `ports_https` | `int` | `8443` | HTTPS port on host<br>**Needs:** `['traefik_enabled=false']` |
 | `ports_ssh` | `int` | `22` | SSH port on host |
 | `ports_dns` | `int` | `53` | DNS port on host |
 | `ports_dhcp` | `int` | `67` | DHCP port on host |
@@ -83,21 +83,19 @@ Traefik routes external traffic to your service.
 | `traefik_network` | `str` | `traefik` | Traefik network name |
 | `traefik_host` | `str` | _none_ | Service subdomain or full hostname (e.g., 'app' or 'app.example.com') |
 | `traefik_domain` | `str` | `home.arpa` | Base domain (e.g., example.com) |
-| `traefik_entrypoint` | `str` | `web` | HTTP entrypoint (non-TLS) |
 
 ---
 
 ## Traefik TLS/SSL
 
 **Toggle Variable:** `traefik_tls_enabled`  
-**Depends On:** `traefik_enabled=true;network_mode!=host,macvlan`
+**Depends On:** `traefik_enabled=true`, `network_mode!=host,macvlan`
 
 Enable HTTPS/TLS for Traefik with certificate management.
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
 | `traefik_tls_enabled` | `bool` | ✓ | Enable HTTPS/TLS |
-| `traefik_tls_entrypoint` | `str` | `websecure` | TLS entrypoint |
 | `traefik_tls_certresolver` | `str` | `cloudflare` | Traefik certificate resolver name |
 
 ---
@@ -108,11 +106,11 @@ Configure persistent storage for your service.
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
-| `volume_mode` | `enum` | `local` | Volume storage backend<br>**Options:** `local`, `mount`, `nfs` • local: Docker-managed volumes | mount: Bind mount from host | nfs: Network filesystem |
-| `volume_mount_path` | `str` | `/mnt/storage` | Host path for bind mounts<br>**Needs:** `volume_mode=mount` |
-| `volume_nfs_server` | `str` | `192.168.1.1` | NFS server address<br>**Needs:** `volume_mode=nfs` |
-| `volume_nfs_path` | `str` | `/export` | NFS export path<br>**Needs:** `volume_mode=nfs` |
-| `volume_nfs_options` | `str` | `rw,nolock,soft` | NFS mount options (comma-separated)<br>**Needs:** `volume_mode=nfs` |
+| `volume_mode` | `enum` | `local` | Volume storage backend<br>**Options:** `local`, `mount`, `nfs` |
+| `volume_mount_path` | `str` | `/mnt/storage` | Host path for bind mounts<br>**Needs:** `['volume_mode=mount']` |
+| `volume_nfs_server` | `str` | `192.168.1.1` | NFS server address<br>**Needs:** `['volume_mode=nfs']` |
+| `volume_nfs_path` | `str` | `/export` | NFS export path<br>**Needs:** `['volume_mode=nfs']` |
+| `volume_nfs_options` | `str` | `rw,nolock,soft` | NFS mount options (comma-separated)<br>**Needs:** `['volume_mode=nfs']` |
 
 ---
 
@@ -126,9 +124,9 @@ Set CPU and memory limits for the service.
 |----------|------|---------|-------------|
 | `resources_enabled` | `bool` | ✗ | Enable resource limits |
 | `resources_cpu_limit` | `str` | `1.0` | Maximum CPU cores (e.g., 0.5, 1.0, 2.0) |
-| `resources_cpu_reservation` | `str` | `0.25` | Reserved CPU cores<br>**Needs:** `swarm_enabled=true` |
+| `resources_cpu_reservation` | `str` | `0.25` | Reserved CPU cores<br>**Needs:** `['swarm_enabled=true']` |
 | `resources_memory_limit` | `str` | `1G` | Maximum memory (e.g., 512M, 1G, 2G) |
-| `resources_memory_reservation` | `str` | `512M` | Reserved memory<br>**Needs:** `swarm_enabled=true` |
+| `resources_memory_reservation` | `str` | `512M` | Reserved memory<br>**Needs:** `['swarm_enabled=true']` |
 
 ---
 
