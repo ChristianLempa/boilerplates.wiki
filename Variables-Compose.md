@@ -67,6 +67,7 @@ Expose service ports to the host.
 | `ports_dns` | `int` | `53` | DNS port on host |
 | `ports_dhcp` | `int` | `67` | DHCP port on host |
 | `ports_smtp` | `int` | `25` | SMTP port on host |
+| `ports_snmp` | `int` | `162` | SNMP trap port |
 
 ---
 
@@ -155,8 +156,8 @@ Connect to external database (PostgreSQL or MySQL)
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
 | `database_enabled` | `bool` | ✗ | Enable external database integration |
-| `database_type` | `enum` | `default` | Database type<br>**Options:** `default`, `sqlite`, `postgres`, `mysql` |
-| `database_external` | `bool` | ✗ | Use an external database server?<br>skips creation of internal database container |
+| `database_type` | `enum` | `sqlite` | Database type<br>**Options:** `sqlite`, `postgres`, `mysql` |
+| `database_external` | `bool` | ✗ | Use an external database server?<br>**Needs:** `['database_type=postgres,mysql']` • skips creation of internal database container |
 | `database_host` | `str` | `database` | Database host<br>**Needs:** `database_external=true` |
 | `database_port` | `int` | _none_ | Database port |
 | `database_name` | `str` | _none_ | Database name |
