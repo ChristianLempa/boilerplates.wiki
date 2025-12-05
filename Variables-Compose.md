@@ -44,12 +44,12 @@ This page documents all available variables for the compose module. Variables ar
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
 | `network_mode` | `enum` | _none_ | Docker network mode<br>**Options:** `bridge`, `host`, `macvlan` • bridge=default Docker networking, host=use host network stack, macvlan=dedicated MAC address on physical network |
-| `network_name` | `str` | `bridge` | Docker network name<br>**Needs:** `network_mode=bridge,macvlan` |
-| `network_external` | `bool` | ✗ | Use existing Docker network (external)<br>**Needs:** `network_mode=bridge,macvlan` |
-| `network_macvlan_ipv4_address` | `str` | `192.168.1.253` | Static IP address for container<br>**Needs:** `network_mode=macvlan` |
-| `network_macvlan_parent_interface` | `str` | `eth0` | Host network interface name<br>**Needs:** `network_mode=macvlan` |
-| `network_macvlan_subnet` | `str` | `192.168.1.0/24` | Network subnet in CIDR notation<br>**Needs:** `network_mode=macvlan` |
-| `network_macvlan_gateway` | `str` | `192.168.1.1` | Network gateway IP address<br>**Needs:** `network_mode=macvlan` |
+| `network_name` | `str` | `bridge` | Docker network name<br>**Needs:** `['network_mode=bridge,macvlan']` |
+| `network_external` | `bool` | ✗ | Use existing Docker network (external)<br>**Needs:** `['network_mode=bridge,macvlan']` |
+| `network_macvlan_ipv4_address` | `str` | `192.168.1.253` | Static IP address for container<br>**Needs:** `['network_mode=macvlan']` |
+| `network_macvlan_parent_interface` | `str` | `eth0` | Host network interface name<br>**Needs:** `['network_mode=macvlan']` |
+| `network_macvlan_subnet` | `str` | `192.168.1.0/24` | Network subnet in CIDR notation<br>**Needs:** `['network_mode=macvlan']` |
+| `network_macvlan_gateway` | `str` | `192.168.1.1` | Network gateway IP address<br>**Needs:** `['network_mode=macvlan']` |
 
 ---
 
@@ -142,8 +142,8 @@ Deploy service in Docker Swarm mode.
 |----------|------|---------|-------------|
 | `swarm_enabled` | `bool` | ✗ | Enable Docker Swarm mode |
 | `swarm_placement_mode` | `enum` | `replicated` | Swarm placement mode<br>**Options:** `replicated`, `global` |
-| `swarm_replicas` | `int` | `1` | Number of replicas<br>**Needs:** `swarm_placement_mode=replicated` |
-| `swarm_placement_host` | `str` | _none_ | Target hostname for placement constraint<br>**Needs:** `swarm_placement_mode=replicated` • Constrains service to run on specific node by hostname |
+| `swarm_replicas` | `int` | `1` | Number of replicas<br>**Needs:** `['swarm_placement_mode=replicated']` |
+| `swarm_placement_host` | `str` | _none_ | Target hostname for placement constraint<br>**Needs:** `['swarm_placement_mode=replicated']` • Constrains service to run on specific node by hostname |
 
 ---
 
@@ -158,7 +158,7 @@ Connect to external database (PostgreSQL or MySQL)
 | `database_enabled` | `bool` | ✗ | Enable external database integration |
 | `database_type` | `enum` | `sqlite` | Database type<br>**Options:** `sqlite`, `postgres`, `mysql` |
 | `database_external` | `bool` | ✗ | Use an external database server?<br>**Needs:** `['database_type=postgres,mysql']` • skips creation of internal database container |
-| `database_host` | `str` | `database` | Database host<br>**Needs:** `database_external=true` |
+| `database_host` | `str` | `database` | Database host<br>**Needs:** `['database_external=true']` |
 | `database_port` | `int` | _none_ | Database port |
 | `database_name` | `str` | _none_ | Database name |
 | `database_user` | `str` | _none_ | Database user |
@@ -179,7 +179,7 @@ Configure email server for notifications and user management.
 | `email_port` | `int` | `25` | SMTP server port |
 | `email_username` | `str` | _none_ | SMTP username |
 | `email_password` | `str` | _none_ | SMTP password<br>**Sensitive** |
-| `email_from` | `email` | _none_ | From email address |
+| `email_from` | `str` | _none_ | From email address |
 | `email_encryption` | `enum` | _none_ | Email encryption method to use<br>**Options:** `none`, `starttls`, `ssl` |
 
 ---
@@ -195,7 +195,7 @@ Integrate with Authentik for Single Sign-On authentication.
 | `authentik_enabled` | `bool` | ✗ | Enable Authentik SSO integration |
 | `authentik_url` | `url` | _none_ | Authentik base URL (e.g., https://auth.example.com) |
 | `authentik_slug` | `str` | _none_ | Authentik application slug |
-| `authentik_traefik_middleware` | `str` | `authentik-middleware@file` | Traefik middleware name for Authentik authentication<br>**Needs:** `traefik_enabled=true` |
+| `authentik_traefik_middleware` | `str` | `authentik-middleware@file` | Traefik middleware name for Authentik authentication<br>**Needs:** `['traefik_enabled=true']` |
 
 ---
 
