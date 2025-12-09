@@ -196,6 +196,8 @@ Integrate with Authentik for Single Sign-On authentication.
 | `authentik_url` | `url` | _none_ | Authentik base URL (e.g., https://auth.example.com) |
 | `authentik_slug` | `str` | _none_ | Authentik application slug |
 | `authentik_traefik_middleware` | `str` | `authentik-middleware@file` | Traefik middleware name for Authentik authentication<br>**Needs:** `['traefik_enabled=true']` |
+| `authentik_client_id` | `str` | _none_ | Authentik OAuth2 client ID<br>**Sensitive** |
+| `authentik_client_secret` | `str` | _none_ | Authentik OAuth2 client secret<br>**Sensitive** |
 
 ---
 

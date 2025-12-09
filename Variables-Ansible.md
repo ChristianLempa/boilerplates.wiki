@@ -20,7 +20,7 @@ This page documents all available variables for the ansible module. Variables ar
 
 | Variable | Type | Default | Description |
 |----------|------|---------|-------------|
-| `playbook_name` | `str` | _none_ | Ansible playbook name |
+| `target_hosts` | `str` | _none_ | Target hosts |
 
 ---
 
