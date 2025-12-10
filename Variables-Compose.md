@@ -158,11 +158,11 @@ Connect to external database (PostgreSQL or MySQL)
 | `database_enabled` | `bool` | ✗ | Enable external database integration |
 | `database_type` | `enum` | `sqlite` | Database type<br>**Options:** `sqlite`, `postgres`, `mysql` |
 | `database_external` | `bool` | ✗ | Use an external database server?<br>**Needs:** `['database_type=postgres,mysql']` • skips creation of internal database container |
-| `database_host` | `str` | `database` | Database host<br>**Needs:** `['database_external=true']` |
-| `database_port` | `int` | _none_ | Database port |
-| `database_name` | `str` | _none_ | Database name |
-| `database_user` | `str` | _none_ | Database user |
-| `database_password` | `str` | _none_ | Database password<br>**Sensitive** • **Auto-generated** |
+| `database_host` | `str` | _none_ | Database host<br>**Needs:** `['database_external=true;database_type=postgres,mysql']` |
+| `database_port` | `int` | _none_ | Database port<br>**Needs:** `['database_external=true;database_type=postgres,mysql']` |
+| `database_name` | `str` | _none_ | Database name<br>**Needs:** `['database_type=postgres,mysql']` |
+| `database_user` | `str` | _none_ | Database user<br>**Needs:** `['database_type=postgres,mysql']` |
+| `database_password` | `str` | _none_ | Database password<br>**Sensitive** • **Auto-generated** • **Needs:** `['database_type=postgres,mysql']` |
 
 ---
 
